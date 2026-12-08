@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<meta name="theme-color" content="#ffd6e4">
+<title>For Sakshi 🫶</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#ffe3ec; --bg2:#ffd0e1; --bg3:#ffeef3;
+    --ink:#5a2440; --ink-soft:#8a4a68;
+    --pink:#ff5d8f; --pink-deep:#e83e78; --pink-soft:#ffb3c9;
+    --card:#fffafc; --line:#ffd1df;
+    --shadow:0 14px 40px -14px rgba(232,62,120,.45);
+    --r:26px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:"Baloo 2",system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(120% 80% at 50% 0%,var(--bg3),var(--bg1) 45%,var(--bg2));
+    background-attachment:fixed;overflow-x:hidden;min-height:100dvh;
+  }
+  .hand{font-family:"Caveat",cursive}
+
+  /* floating hearts */
+  #sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .fh{position:absolute;bottom:-40px;opacity:.55;animation:rise linear forwards}
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0) rotate(0)}
+    50%{transform:translateY(-55vh) translateX(18px) rotate(12deg)}
+    100%{transform:translateY(-115vh) translateX(-14px) rotate(-10deg);opacity:0}
+  }
+
+  /* screens */
+  .screen{
+    position:fixed;inset:0;z-index:1;display:flex;align-items:flex-start;justify-content:center;
+    padding:24px 16px;overflow-y:auto;
+    opacity:0;visibility:hidden;transform:translateY(24px) scale(.98);
+    transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.3,1.2),visibility 0s .55s;
+  }
+  .screen.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.3,1.2)}
+  .wrap{width:100%;max-width:420px;margin:auto;text-align:center}
+
+  .card{
+    background:var(--card);border:2px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);padding:26px 20px;position:relative;
+  }
+  h1{font-size:clamp(28px,8vw,38px);line-height:1.1;font-weight:800;color:var(--pink-deep)}
+  h2{font-size:clamp(22px,6.4vw,28px);line-height:1.15;font-weight:800;color:var(--pink-deep)}
+  p{font-size:17px;line-height:1.45;color:var(--ink-soft)}
+  .big-emoji{font-size:64px;line-height:1;display:inline-block}
+  .bob{animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+  .wiggle{animation:wig 1.8s ease-in-out infinite}
+  @keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg)}40%{transform:rotate(9deg)}60%{transform:rotate(-5deg)}}
+  .beat{animation:beat 1.1s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+
+  .btn{
+    font:inherit;font-weight:800;font-size:18px;border:0;cursor:pointer;
+    padding:14px 26px;border-radius:999px;color:#fff;
+    background:linear-gradient(135deg,var(--pink),var(--pink-deep));
+    box-shadow:0 8px 0 #c42a62,0 14px 24px -8px rgba(232,62,120,.6);
+    transition:transform .12s,box-shadow .12s;min-height:52px;
+  }
+  .btn:active{transform:translateY(6px);box-shadow:0 2px 0 #c42a62,0 6px 14px -8px rgba(232,62,120,.6)}
+  .btn.ghost{background:#fff;color:var(--pink-deep);box-shadow:0 6px 0 var(--pink-soft)}
+  .btn.ghost:active{box-shadow:0 1px 0 var(--pink-soft)}
+  .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .mt{margin-top:14px}.mt2{margin-top:22px}
+  .tiny{font-size:14px;color:var(--ink-soft);opacity:.85}
+
+  /* envelope */
+  .env{width:min(78vw,280px);aspect-ratio:1.45;margin:10px auto 0;position:relative;cursor:pointer}
+  .env .back{position:absolute;inset:0;background:#ff8fb1;border-radius:14px}
+  .env .letter{position:absolute;left:8%;right:8%;top:10%;bottom:8%;background:#fff;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;font-size:30px;transition:transform .7s .25s cubic-bezier(.2,.9,.3,1.3)}
+  .env .front{position:absolute;inset:0;border-radius:14px;
+    background:linear-gradient(to top right,#ff6f9c 50%,transparent 50.5%) left/50.5% 100% no-repeat,
+               linear-gradient(to top left,#ff6f9c 50%,transparent 50.5%) right/50.5% 100% no-repeat}
+  .env .flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:top;
+    background:linear-gradient(to bottom,#ff5d8f,#ff7aa4);clip-path:polygon(0 0,100% 0,50% 100%);
+    transition:transform .5s ease;z-index:3;border-radius:14px 14px 0 0}
+  .env .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-size:34px;z-index:4;transition:opacity .3s}
+  .env.open .flap{transform:rotateX(180deg);z-index:0}
+  .env.open .seal{opacity:0}
+  .env.open .letter{transform:translateY(-48%)}
+
+  /* passcode */
+  .pin{display:flex;gap:10px;justify-content:center;margin-top:16px}
+  .pin input{
+    width:54px;height:62px;text-align:center;font:inherit;font-size:28px;font-weight:800;color:var(--pink-deep);
+    border:2px solid var(--line);border-radius:16px;background:#fff;outline:none;transition:border-color .2s,transform .2s;
+  }
+  .pin input:focus{border-color:var(--pink);transform:translateY(-3px)}
+  .shake{animation:shake .45s}
+  @keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+
+  /* moods */
+  .moods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .mood{
+    font:inherit;cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 8px;
+    display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);font-weight:700;font-size:15px;
+    transition:transform .2s,border-color .2s,background .2s;
+  }
+  .mood span{font-size:36px;transition:transform .3s}
+  .mood:active{transform:scale(.95)}
+  .mood.sel{border-color:var(--pink);background:#fff0f5}
+  .mood.sel span{transform:scale(1.2) rotate(-8deg)}
+  .reply{min-height:52px;margin-top:16px;font-size:22px;color:var(--pink-deep);line-height:1.25}
+  .pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.5)}
+  @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+
+  /* day textarea */
+  textarea{
+    width:100%;min-height:150px;margin-top:16px;padding:14px 16px;font:inherit;font-size:17px;color:var(--ink);
+    border:2px dashed var(--pink-soft);border-radius:20px;background:#fff;resize:vertical;outline:none;
+  }
+  textarea:focus{border-style:solid;border-color:var(--pink)}
+  .meter{height:10px;border-radius:99px;background:#ffe4ec;margin-top:12px;overflow:hidden}
+  .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink-soft),var(--pink));border-radius:99px;transition:width .3s}
+  .meter-label{font-size:14px;margin-top:6px;color:var(--ink-soft);min-height:20px}
+
+  /* memory cards */
+  .mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .flip{perspective:900px;aspect-ratio:1/1.05;cursor:pointer}
+  .flip .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.9,.3,1.2);transform-style:preserve-3d}
+  .flip.on .in{transform:rotateY(180deg)}
+  .flip .f,.flip .b{
+    position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;
+  }
+  .flip .f{background:#fff;border:2px solid var(--line);font-weight:700;font-size:15px;gap:6px}
+  .flip .f span{font-size:38px}
+  .flip .b{background:linear-gradient(150deg,#ff8fb1,var(--pink-deep));color:#fff;transform:rotateY(180deg);font-size:14.5px;line-height:1.3;font-weight:600}
+  .count{margin-top:12px;font-size:15px;color:var(--ink-soft)}
+
+  /* countdown */
+  .cd{display:flex;gap:8px;justify-content:center;margin-top:14px}
+  .cd div{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 6px;min-width:66px}
+  .cd b{display:block;font-size:28px;color:var(--pink-deep);line-height:1}
+  .cd small{font-size:12px;color:var(--ink-soft)}
+  .checks{list-style:none;margin-top:16px;text-align:left;display:grid;gap:10px}
+  .checks li{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:16px;display:flex;gap:10px;align-items:center;cursor:pointer;transition:background .2s}
+  .checks li .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--pink-soft);display:grid;place-items:center;font-size:15px;transition:all .25s}
+  .checks li.done{background:#fff0f5}
+  .checks li.done .box{background:var(--pink);border-color:var(--pink);color:#fff;transform:rotate(-8deg) scale(1.1)}
+
+  /* subscription */
+  .sub{background:linear-gradient(160deg,#fff,#fff0f5);overflow:hidden}
+  .ribbon{position:absolute;top:16px;right:-38px;transform:rotate(38deg);background:var(--pink-deep);color:#fff;font-size:12px;font-weight:800;padding:4px 44px;letter-spacing:.5px}
+  .lock{font-size:56px;display:inline-block}
+  .perks{list-style:none;text-align:left;margin-top:14px;display:grid;gap:8px}
+  .perks li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--ink);filter:blur(3.5px);transition:filter .6s}
+  .perks li b{flex:none}
+  .unlocked .perks li{filter:none}
+  .price{margin-top:14px;font-size:15px;color:var(--ink-soft)}
+  .price s{opacity:.6}
+  .askbox{position:relative;min-height:120px;margin-top:8px}
+  #noBtn{position:relative;transition:transform .25s ease}
+
+  /* final */
+  .ticket{border:2px dashed var(--pink);border-radius:20px;padding:16px;margin-top:16px;background:#fff;text-align:left;font-size:15.5px;line-height:1.6}
+  .ticket b{color:var(--pink-deep)}
+  .confetti{position:fixed;top:-30px;z-index:50;pointer-events:none;font-size:22px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(112vh) rotate(540deg)}}
+
+  .dots{display:flex;gap:6px;justify-content:center;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;z-index:2;pointer-events:none}
+  .dots i{width:8px;height:8px;border-radius:99px;background:#fff;opacity:.8;transition:all .3s}
+  .dots i.on{width:22px;background:var(--pink)}
+  .toast{position:fixed;left:50%;bottom:44px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:all .35s;z-index:60;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:360px){
+    .pin input{width:48px;height:56px}
+    .cd div{min-width:58px}
+    .flip .b{font-size:13.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<div id="sky"></div>
+
+<!-- 0: envelope -->
+<section class="screen on" id="s0">
+  <div class="wrap">
+    <p class="hand" style="font-size:26px;color:var(--pink-deep)">psst… madam ji 👀</p>
+    <h1 class="mt">You've got a letter 💌</h1>
+    <div class="env mt2" id="env" role="button" aria-label="Open the letter">
+      <div class="back"></div>
+      <div class="letter">🫶</div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal beat">💗</div>
+    </div>
+    <p class="mt2">tap the envelope to open</p>
+  </div>
+</section>
+
+<!-- 1: passcode -->
+<section class="screen" id="s1">
+  <div class="wrap">
+    <div class="card">
+      <div class="big-emoji wiggle">🔐</div>
+      <h2 class="mt">Only one person is allowed here</h2>
+      <p class="mt">Enter the passcode to prove you're <b>Sakshi</b>.<br><span class="tiny">hint: your birthday 🎂 (DDMM)</span></p>
+      <div class="pin" id="pin">
+        <input inputmode="numeric" maxlength="1" aria-label="digit 1">
+        <input inputmode="numeric" maxlength="1" aria-label="digit 2">
+        <input inputmode="numeric" maxlength="1" aria-label="digit 3">
+        <input inputmode="numeric" maxlength="1" aria-label="digit 4">
+      </div>
+      <p class="reply" id="pinMsg" style="font-size:17px"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2: greeting -->
+<section class="screen" id="s2">
+  <div class="wrap">
+    <div class="card">
+      <div class="big-emoji bob">🧸</div>
+      <h1 class="mt" id="greet">Hii jaanu</h1>
+      <p class="mt">I made this tiny thing just for you.<br>No ghosting, no one-word replies, just you &amp; me yapping 🫠</p>
+      <p class="hand mt" style="font-size:24px;color:var(--pink-deep)">your biggest listener reporting for duty 🫡</p>
+      <div class="row"><button class="btn" data-go="3">Let's goo 💗</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3: mood -->
+<section class="screen" id="s3">
+  <div class="wrap">
+    <div class="card">
+      <h2>How's my jaanu feeling today?</h2>
+      <p class="mt tiny">pick one, honestly 🤐</p>
+      <div class="moods" id="moods">
+        <button class="mood" data-r="Yaayyy! That's my girl 😙 keep smiling, it suits you"><span>😙</span>Happy happy</button>
+        <button class="mood" data-r="Aww 🥲 come here 🫂 power nap le lo, phir baat karte hain"><span>🫠</span>Tired af</button>
+        <button class="mood" data-r="Exams will pass, you'll pass too 📚 &amp; I'm proud of you anyway"><span>🥀</span>Exam stress</button>
+        <button class="mood" data-r="Same boat, partner 🫂 tell me what's in that head, I'm listening"><span>🌀</span>Overthinking</button>
+        <button class="mood" data-r="Thinking about me? 🤭 haww, I'm flattered madam ji"><span>👉👈</span>Thinking of someone</button>
+        <button class="mood" data-r="Bored? I'm literally here to annoy you every single time 😂"><span>😐</span>Bored</button>
+      </div>
+      <p class="reply" id="moodReply"></p>
+      <div class="row"><button class="btn" id="moodNext" data-go="4" style="display:none">Next 💌</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4: day -->
+<section class="screen" id="s4">
+  <div class="wrap">
+    <div class="card">
+      <div class="big-emoji wiggle">📝</div>
+      <h2 class="mt">So tell me… how was your day?</h2>
+      <p class="mt">And <b>don't</b> give me a one-word answer haan 😐<br><span class="tiny">"Good" ❌ &nbsp; "Ntg" ❌ &nbsp; full story ✅</span></p>
+      <textarea id="day" placeholder="Woke up at… then college… then… (yap as much as you want, I'm reading every word 🫶)"></textarea>
+      <div class="meter"><i id="meterBar"></i></div>
+      <p class="meter-label" id="meterLabel">yap-o-meter: 0%</p>
+      <div class="row"><button class="btn" id="dayBtn">Send to Atharva 💌</button></div>
+      <p class="tiny mt" id="dayNote"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5: memories -->
+<section class="screen" id="s5">
+  <div class="wrap">
+    <div class="card">
+      <h2>You said the cutest thing is when someone remembers the little things…</h2>
+      <p class="mt">so here's proof I was listening 🫡 <span class="tiny">(tap to flip)</span></p>
+      <div class="mem-grid" id="mem">
+        <div class="flip"><div class="in"><div class="f"><span>🏜️</span>Where you're from</div><div class="b">Rajasthan girl → Mumbai → Bangalore. Destiny's plan… to meet me ig 😂</div></div></div>
+        <div class="flip"><div class="in"><div class="f"><span>🥗</span>Food rule</div><div class="b">Pure veg. And yes, I'm ready to leave non-veg for you 😘</div></div></div>
+        <div class="flip"><div class="in"><div class="f"><span>🎬</span>Movie taste</div><div class="b">Romantic &amp; horror. So I hold your hand in both 🤭</div></div></div>
+        <div class="flip"><div class="in"><div class="f"><span>🗣️</span>Your chalant move</div><div class="b">Biggest yapper when you like someone. I'll be your biggest listener 🫶</div></div></div>
+        <div class="flip"><div class="in"><div class="f"><span>💗</span>Your ideal guy</div><div class="b">Genuine, sweet, caring, no anger issues, chalant only with you. Working on it… daily 😗</div></div></div>
+        <div class="flip"><div class="in"><div class="f"><span>🗺️</span>The distance</div><div class="b">Whitefield ↔ Sarjapur. 14 km hi hai, chill 😂🏍️</div></div></div>
+        <div class="flip"><div class="in"><div class="f"><span>👗</span>The outfit</div><div class="b">Middle one. You'll look gorgeous. (but tino hi sahi lagenge 🫣)</div></div></div>
+        <div class="flip"><div class="in"><div class="f"><span>📵</span>Small update</div><div class="b">Deleted Hinge. No use of it now, since I started talking to you 👉👈</div></div></div>
+      </div>
+      <p class="count" id="memCount">0 / 8 flipped</p>
+      <div class="row"><button class="btn" data-go="6">Aww okay next 🥹</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6: care -->
+<section class="screen" id="s6">
+  <div class="wrap">
+    <div class="card">
+      <div class="big-emoji bob">🎂</div>
+      <h2 class="mt">Countdown to someone's birthday</h2>
+      <p class="mt tiny">23rd December 🎀</p>
+      <div class="cd" id="cd">
+        <div><b id="cdD">0</b><small>days</small></div>
+        <div><b id="cdH">0</b><small>hrs</small></div>
+        <div><b id="cdM">0</b><small>mins</small></div>
+        <div><b id="cdS">0</b><small>secs</small></div>
+      </div>
+      <h2 class="mt2" style="font-size:22px">Before that, your to-do list 📋</h2>
+      <ul class="checks" id="checks">
+        <li><span class="box"></span>Drink water (that bottle you went to fill 😂)</li>
+        <li><span class="box"></span>Ace the next paper, topper madam 📚</li>
+        <li><span class="box"></span>Take a power nap if tired 😴</li>
+        <li><span class="box"></span>Eat on time, diet ya no diet</li>
+        <li><span class="box"></span>Text me when you're free 🫶</li>
+      </ul>
+      <div class="row"><button class="btn" data-go="7">One last thing… 👀</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7: subscription -->
+<section class="screen" id="s7">
+  <div class="wrap">
+    <div class="card sub" id="subCard">
+      <div class="ribbon">EXCLUSIVE</div>
+      <p class="hand" style="font-size:24px;color:var(--pink-deep)">this was just the free trial…</p>
+      <div class="lock wiggle mt" id="lockIcon">🔒</div>
+      <h2 class="mt">Atharva <span style="white-space:nowrap">Premium 💖</span></h2>
+      <ul class="perks">
+        <li><b>🏍️</b>Unlimited bike rides (helmet included)</li>
+        <li><b>🍫</b>Chocolates &amp; fresh juice on bad days</li>
+        <li><b>👂</b>24×7 listening to your yapping</li>
+        <li><b>🍦</b>Corner House dates, never alone again</li>
+        <li><b>🫂</b>Overthinking support, no extra charge</li>
+        <li><b>😗</b>Chalant only with you, nonchalant with the world</li>
+      </ul>
+      <p class="price">Price: <s>₹∞</s> &nbsp;just 1% effort, I'll put in 10000% 🫶</p>
+      <p class="mt" style="color:var(--ink);font-weight:700">⚠️ Only available for: <span style="color:var(--pink-deep)">my girlfriend</span></p>
+      <h2 class="mt2" style="font-size:24px">So Sakshi… will you be my girlfriend &amp; unlock it? 👉👈</h2>
+      <div class="askbox" id="askbox">
+        <div class="row">
+          <button class="btn" id="yesBtn">Yes 💗</button>
+          <button class="btn ghost" id="noBtn">No 🙄</button>
+        </div>
+        <p class="reply" id="noMsg" style="font-size:17px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8: yes -->
+<section class="screen" id="s8">
+  <div class="wrap">
+    <div class="card">
+      <div class="big-emoji beat">🔓</div>
+      <h1 class="mt">Subscription unlocked!</h1>
+      <p class="mt">OMGG MYY JANNUU SAID YES 🫠🫠</p>
+      <div class="ticket">
+        <b>Plan:</b> Jaanu Pro Max 💖<br>
+        <b>Subscriber:</b> Sakshi (my girl)<br>
+        <b>Valid till:</b> forever &amp; ever<br>
+        <b>Auto-renew:</b> every single day<br>
+        <b>Cancellation:</b> not allowed 😗
+      </div>
+      <p class="hand mt" style="font-size:24px;color:var(--pink-deep)">first perk: our bike ride, whenever you're free 🏍️</p>
+      <div class="row"><button class="btn" id="tellBtn">Tell him 💌</button></div>
+      <p class="tiny mt">— Atharva 🫶</p>
+    </div>
+  </div>
+</section>
+
+<div class="dots" id="dots"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var IG = "https://ig.me/m/atharrva._";
+  var $ = function(s){return document.querySelector(s)};
+  var screens = [].slice.call(document.querySelectorAll('.screen'));
+  var dots = $('#dots'); var cur = 0;
+  screens.forEach(function(){dots.appendChild(document.createElement('i'))});
+  function go(n){
+    screens[cur].classList.remove('on'); cur = n; screens[n].classList.add('on');
+    screens[n].scrollTop = 0;
+    [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===n)});
+    if(n===1) setTimeout(function(){pins[0].focus()},450);
+    if(n===4) setTimeout(function(){$('#day').focus()},500);
+  }
+  go(0);
+  document.addEventListener('click',function(e){var t=e.target.closest('[data-go]'); if(t) go(+t.dataset.go)});
+
+  function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2400)}
+
+  /* floating hearts */
+  var sky=$('#sky'), hs=['💗','💖','🫶','💕','🌸','✨','💘'];
+  function heart(){
+    var h=document.createElement('span');h.className='fh';
+    h.textContent=hs[Math.random()*hs.length|0];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(14+Math.random()*20)+'px';
+    var d=7+Math.random()*7;h.style.animationDuration=d+'s';
+    sky.appendChild(h);setTimeout(function(){h.remove()},d*1000);
+  }
+  for(var i=0;i<6;i++) setTimeout(heart,i*500);
+  setInterval(heart,900);
+
+  function burst(n){
+    var set=['💗','💖','🎀','✨','🌸','💘','🫶','🎉'];
+    for(var i=0;i<n;i++){
+      var c=document.createElement('span');c.className='confetti';
+      c.textContent=set[Math.random()*set.length|0];
+      c.style.left=Math.random()*100+'vw';
+      var d=2.2+Math.random()*2.4;c.style.animationDuration=d+'s';c.style.animationDelay=(Math.random()*.6)+'s';
+      document.body.appendChild(c);(function(c,d){setTimeout(function(){c.remove()},(d+.8)*1000)})(c,d);
+    }
+  }
+
+  /* envelope */
+  $('#env').addEventListener('click',function(){
+    if(this.classList.contains('open')) return;
+    this.classList.add('open'); burst(18); setTimeout(function(){go(1)},1300);
+  });
+
+  /* passcode */
+  var pins=[].slice.call(document.querySelectorAll('#pin input'));
+  var tries=0, hints=["Nope 🙄 that's not your birthday","Arey! apna birthday bhool gayi? 😭","Psst… 23rd December 🤭"];
+  pins.forEach(function(inp,i){
+    inp.addEventListener('input',function(){
+      inp.value=inp.value.replace(/\D/g,'').slice(-1);
+      if(inp.value&&i<3) pins[i+1].focus();
+      check();
+    });
+    inp.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!inp.value&&i>0){pins[i-1].focus()}});
+    inp.addEventListener('paste',function(e){
+      var t=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,4);
+      if(t.length){e.preventDefault();t.split('').forEach(function(c,j){pins[j].value=c});check()}
+    });
+  });
+  function check(){
+    var v=pins.map(function(p){return p.value}).join('');
+    if(v.length<4) return;
+    if(v==='2312'){
+      $('#pinMsg').textContent='Welcome, madam ji 🫶'; $('#pinMsg').classList.add('pop');
+      pins.forEach(function(p){p.blur()}); burst(24); setTimeout(function(){go(2)},1100);
+    } else {
+      var box=$('#pin'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+      $('#pinMsg').textContent=hints[Math.min(tries,hints.length-1)]; tries++;
+      setTimeout(function(){pins.forEach(function(p){p.value=''});pins[0].focus()},450);
+    }
+  }
+
+  /* greeting */
+  var h=new Date().getHours(), g;
+  if(h<5) g='Why are you awake, jaanu? 🌙';
+  else if(h<12) g='Mrnggg jaanu ☀️';
+  else if(h<17) g='Afternoon swthrt 🌸';
+  else if(h<21) g='Evening madam ji 🌇';
+  else g='Hii jaanu 🌙';
+  $('#greet').textContent=g;
+
+  /* moods */
+  var moodPick='';
+  [].forEach.call(document.querySelectorAll('.mood'),function(b){
+    b.addEventListener('click',function(){
+      [].forEach.call(document.querySelectorAll('.mood'),function(x){x.classList.remove('sel')});
+      b.classList.add('sel'); moodPick=b.textContent.trim();
+      var r=$('#moodReply'); r.classList.remove('pop'); void r.offsetWidth;
+      r.innerHTML=b.dataset.r; r.classList.add('pop');
+      $('#moodNext').style.display='';
+    });
+  });
+
+  /* day */
+  var day=$('#day'), banned=/^(good|ntg|nothing|fine|ok|okay|nice|thik|theek|acha|achha|mast|bad|boring|good\.?)$/i;
+  var labels=[[0,'yap-o-meter: 0% 😐'],[15,'that\'s it?? keep going 🙄'],[40,'hmm better… more 👀'],[70,'yesss now we\'re yapping 😙'],[100,'certified biggest yapper 🏆💗']];
+  day.addEventListener('input',function(){
+    var w=day.value.trim().split(/\s+/).filter(Boolean).length;
+    var pct=Math.min(100,Math.round(w/40*100));
+    $('#meterBar').style.width=pct+'%';
+    var l=labels[0][1]; labels.forEach(function(x){if(pct>=x[0]) l=x[1]});
+    $('#meterLabel').textContent=l.replace('0%',pct+'%');
+  });
+  $('#dayBtn').addEventListener('click',function(){
+    var v=day.value.trim(), w=v.split(/\s+/).filter(Boolean).length;
+    var card=this.closest('.card');
+    if(!v||w<6||banned.test(v)){
+      card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      $('#dayNote').textContent = (!v ? 'Khaali? 😭 kuch toh likho' : banned.test(v) ? '"'+v+'"?? one-word answer not accepted madam 😐' : 'Thoda aur yap karo na 🥺 ('+w+' words only)');
+      return;
+    }
+    var msg='How was my day? ('+(moodPick||'mood: secret')+')\n\n'+v+'\n\n— your jaanu 🫶';
+    copy(msg,function(ok){
+      $('#dayNote').innerHTML = ok ? 'Copied! 💌 Instagram is opening, just paste it in our chat' : 'Instagram is opening 💌 copy your text &amp; send it to me';
+      burst(20);
+      setTimeout(function(){window.open(IG,'_blank')},700);
+      setTimeout(function(){go(5)},1600);
+    });
+  });
+  function copy(t,cb){
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){cb(true)},function(){cb(fallback(t))})}
+    else cb(fallback(t));
+  }
+  function fallback(t){
+    try{var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}
+  }
+
+  /* memories */
+  var flipped=new Set();
+  [].forEach.call(document.querySelectorAll('.flip'),function(f,i){
+    f.addEventListener('click',function(){
+      f.classList.toggle('on'); flipped.add(i);
+      $('#memCount').textContent=flipped.size+' / 8 flipped'+(flipped.size===8?' — see? I remember everything 🫡':'');
+      if(flipped.size===8&&!f._b){f._b=1;burst(16)}
+    });
+  });
+
+  /* countdown */
+  function tick(){
+    var now=new Date(), y=now.getFullYear(), t=new Date(y,11,23);
+    if(now>=new Date(y,11,24)) t=new Date(y+1,11,23);
+    var d=t-now;
+    if(d<=0){$('#cd').innerHTML='<p class="reply pop">Happy Birthday jaanu!! 🎂🎀💗</p>';return}
+    $('#cdD').textContent=Math.floor(d/864e5);
+    $('#cdH').textContent=Math.floor(d/36e5)%24;
+    $('#cdM').textContent=Math.floor(d/6e4)%60;
+    $('#cdS').textContent=Math.floor(d/1e3)%60;
+  }
+  tick(); setInterval(tick,1000);
+
+  /* checklist */
+  [].forEach.call(document.querySelectorAll('#checks li'),function(li){
+    li.addEventListener('click',function(){
+      li.classList.toggle('done'); li.querySelector('.box').textContent=li.classList.contains('done')?'✓':'';
+      if(document.querySelectorAll('#checks li.done').length===5) toast('Good girl, all done 🫶');
+    });
+  });
+
+  /* the ask */
+  var noBtn=$('#noBtn'), yesBtn=$('#yesBtn'), noCount=0;
+  var noLines=['Sach mein? 🥲','Ek baar aur soch lo na 👉👈','Button bhi bhaag raha hai dekho 😂','Error 404: "No" not found 😗','Okay now you HAVE to press yes 🫠'];
+  function dodge(e){
+    if(e) e.preventDefault();
+    noCount++;
+    var s=Math.max(.45,1-noCount*.12), ys=Math.min(1.6,1+noCount*.12);
+    yesBtn.style.transform='scale('+ys+')';
+    var box=$('#askbox').getBoundingClientRect();
+    noBtn.style.transform='none';
+    var b=noBtn.getBoundingClientRect(), y0=yesBtn.getBoundingClientRect();
+    // yes button's scaled rect, padded so "No" never sits on top of it
+    var cx=(y0.left+y0.right)/2, cy=(y0.top+y0.bottom)/2, hw=y0.width*ys/2+14, hh=y0.height*ys/2+14;
+    var x=0,y=0;
+    for(var k=0;k<30;k++){
+      var nx=box.left+Math.random()*(box.width-b.width), ny=box.top+Math.random()*90;
+      x=nx-b.left; y=ny-b.top;
+      var ncx=nx+b.width/2, ncy=ny+b.height/2;
+      if(Math.abs(ncx-cx)>hw+b.width*s/2||Math.abs(ncy-cy)>hh+b.height*s/2) break;
+    }
+    noBtn.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+    $('#noMsg').textContent=noLines[Math.min(noCount-1,noLines.length-1)];
+    if(noCount>=6){noBtn.style.opacity='0';noBtn.style.pointerEvents='none'}
+  }
+  noBtn.addEventListener('click',dodge);
+  noBtn.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches) dodge()});
+  yesBtn.addEventListener('click',function(){
+    $('#subCard').classList.add('unlocked'); $('#lockIcon').textContent='🔓';
+    burst(60); setTimeout(function(){burst(40)},700);
+    setTimeout(function(){go(8)},1500);
+  });
+
+  $('#tellBtn').addEventListener('click',function(){
+    copy('YESSS 💗 subscription unlocked, Jaanu Pro Max activated 🔓🫶',function(ok){
+      toast(ok?'Copied! paste it in our chat 💌':'Opening Instagram 💌');
+      burst(30); setTimeout(function(){window.open(IG,'_blank')},700);
+    });
+  });
+})();
+</script>
+</body>
+</html>
